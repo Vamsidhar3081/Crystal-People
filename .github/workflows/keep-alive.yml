@@ -1,0 +1,14 @@
+# Pings the deployed app once a day so the free Supabase project is not paused for inactivity.
+# Setup: GitHub repo -> Settings -> Secrets and variables -> Actions -> Variables -> add APP_URL (e.g. https://your-app.vercel.app)
+name: keep-alive
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    if: ${{ vars.APP_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        run: curl -fsS "${{ vars.APP_URL }}/api/health"
